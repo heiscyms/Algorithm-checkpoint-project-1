@@ -1,0 +1,33 @@
+ALGORITHM Checkpoint_Sentence_Analysis
+VAR
+    ch : CHAR;
+    charCount,wordCount, vowelCount : INTEGER;
+BEGIN 
+    // Initializing the three counter variables
+    charCount := 0;
+    wordCount := 1;
+    vowelCount:= 0;
+    //Read Character by Character untill point
+    REPEAT(ch);
+
+    //count every character
+    charCount := charCount + 1;
+    // count a new word whenever a single space is encountered
+
+    IF(ch = '')THEN
+        wordCount := wordCount + 1;
+    END_IF
+
+    //count vowels (both lowercase and uppercase)
+    IF(ch='a' OR ch='e' OR ch='i' OR ch='o' OR ch='u' OR
+     ch='A' OR ch='E'OR ch='I'OR ch='O'OR ch='U') THEN
+     vowelCount := vowelCount + 1;
+     END_IF
+
+     UNTIL (ch = '.')
+
+     //Display the final result
+     write("length of the sentence:", charCount);
+     write("Number of words:", wordCount);
+     write("Number of vowels:", vowelCount);
+END
